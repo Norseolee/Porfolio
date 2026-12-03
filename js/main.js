@@ -22,11 +22,20 @@ reveal();
 /* Mobile nav */
 const menuBtn = document.getElementById("menuBtn");
 const nav = document.getElementById("navMenu");
-menuBtn.onclick = () => nav.classList.toggle("show");
+menuBtn.onclick = () => {
+  menuBtn.setAttribute("aria-expanded", String(nav.classList.toggle("show")));
+};
 
 /* Projects modal data */
 /* Projects modal data */
 const data = {
+  laterncomix: {
+    title: "Later N’ Comix",
+    desc: "A digital publishing and creative marketplace for independent creators and readers. Explore comics, manga, manhwa, and novels, discover artwork and open commissions, and visit creator profiles. Role: Full-Stack Web Developer.",
+    tech: ["Digital Publishing", "Creative Marketplace", "Full-Stack Development"],
+    live: "https://laterncomix.com/",
+    carousel_images: ["image/projects/laterncomix-home.png", "image/projects/laterncomix-marketplace.png", "image/projects/laterncomix-comics.png", "image/projects/laterncomix-profile.png"],
+  },
   journey: {
     title: "Journey Trails",
     desc: "A travel and tours website built using HTML and CSS only. Fully responsive and visually focused.",
@@ -45,9 +54,7 @@ const data = {
     live: "https://am9-commercial.onrender.com",
     code: "https://github.com/Norseolee/Am9MeralcoConversion",
     carousel_images: [
-      "image/HrconnectMockup.png",
-      "image/Am9CommercialElectricityBillingSystem.png",
-      "image/hotel-del-luna.png",
+      "image/projects/Am9CommercialElectricityBillingSystem.png",
     ],
   },
   hotel: {
@@ -59,7 +66,7 @@ const data = {
     carousel_images: [
       "image/projects/Hotel_Del_Luna_1.png",
       "image/projects/Hotel_Del_Luna_2.png",
-      "image/projects/Hotel_Del_Luna_FullPage_1.jpeg",
+      "image/projects/Hotel_Del_Luna_Fullpage_1.jpeg",
       "image/projects/Hotel_Del_Luna_FullPage_2.jpeg",
     ],
   },
@@ -97,10 +104,7 @@ const data = {
   Originally built for one company, it has now been upgraded into a multi-company rental and property management platform.
 
   The system helps property owners, landlords, and rental businesses manage tenants, properties, rental billing, electricity billing, payments, reports, audit logs, and member accounts in one centralized system.
-
-  Demo Account:
-  Username: norhajar_gabuya
-  Password: password123`,
+`,
     tech: [
       "Laravel",
       "PHP",
@@ -133,6 +137,10 @@ const carouselInner = document.getElementById("carouselInner");
 let carouselInstance; // store carousel instance
 
 document.querySelectorAll(".project-card").forEach((card) => {
+  card.tabIndex = 0;
+  card.setAttribute("role", "button");
+  card.setAttribute("aria-label", `View ${data[card.dataset.project].title} project`);
+  card.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.click(); } };
   card.onclick = () => {
     const p = data[card.dataset.project];
     document.getElementById("modalTitle").textContent = p.title;
@@ -141,7 +149,8 @@ document.querySelectorAll(".project-card").forEach((card) => {
       .map((t) => `<span>${t}</span>`)
       .join("");
     document.getElementById("modalLive").href = p.live;
-    document.getElementById("modalCode").href = p.code;
+    document.getElementById("modalCode").href = p.code || "#";
+    document.getElementById("modalCode").hidden = !p.code || p.code === "#";
 
     // Populate carousel
     carouselInner.innerHTML = "";
@@ -170,6 +179,7 @@ document.querySelectorAll(".project-card").forEach((card) => {
 
     // Show modal
     modal.classList.add("show");
+    modal.focus();
   };
 });
 
@@ -211,3 +221,5 @@ function animate() {
   requestAnimationFrame(animate);
 }
 animate();
+
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") modal.classList.remove("show"); });
