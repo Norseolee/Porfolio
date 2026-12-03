@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Norhajar Gabuya — Portfolio</title>
+    <title>Norhajar Gabuya | Full-Stack PHP &amp; Laravel Developer</title>
+    <meta name="description" content="Norhajar Gabuya, full-stack developer with two years of professional PHP and Laravel experience. Explore web applications, skills, and résumé." />
     <!-- Bootstrap CSS (for carousel only) -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
@@ -41,7 +42,7 @@
           <a href="#contact">Contact</a>
         </nav>
 
-        <div class="menu-btn" id="menuBtn">☰</div>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
       </div>
     </header>
 
@@ -52,7 +53,9 @@
           Full-Stack<br />
           <span>Web Developer</span>
         </h1>
-        <p>Building scalable, clean, and modern web systems</p>
+        <p>Hi, I’m Norhajar Gabuya — PHP &amp; Laravel Developer.</p>
+        <p>Two years of professional experience building and maintaining web applications. Fast to learn, ready to adapt, and committed to clear communication.</p>
+        <a href="#projects" class="btn btn-primary">Explore my work</a>
       </div>
     </section>
 
@@ -60,17 +63,9 @@
     <section id="about" class="section">
       <div class="container reveal">
         <h2>About Me</h2>
-        <p>
-          I’m Norhajar, a Full-Stack Web Developer who enjoys turning ideas into
-          functional, user-friendly web applications. I’ve worked on real-world
-          projects like HR management systems and business websites, handling
-          both front-end and back-end development using React, Laravel, PHP, and
-          MySQL. I’m naturally curious, love researching new tools and
-          libraries, and I enjoy solving problems that improve the overall user
-          experience. I work well in team environments, adapt quickly, and take
-          pride in writing clean, maintainable code that actually makes an
-          impact.
-        </p>
+        <p>I’m Norhajar, a Full-Stack Web Developer with two years of professional PHP and Laravel development experience. I build and maintain web applications using React, JavaScript, PHP, Laravel, and MySQL, working across interfaces, backend logic, databases, and API integrations.</p>
+        <p>I learn quickly, adapt to changing requirements, and welcome unfamiliar technologies and responsibilities. I’m willing to learn beyond my current expertise and work through new challenges with research, practice, and collaboration.</p>
+        <p>I value clear written communication, useful documentation, and transparent progress updates. I use ChatGPT, OpenAI Codex, and Claude to support development, research, and debugging, alongside reviewing and verifying the resulting work.</p>
         <a
           href="file/Norhajar_Gabuya_Resume_2026.pdf"
           class="btn btn-primary"
@@ -86,16 +81,12 @@
       <div class="container reveal">
         <h2>Skills</h2>
         <div class="skills-grid">
-          <span>HTML / CSS / JavaScript</span>
-          <span>React</span>
-          <span>PHP / Laravel / Livewire</span>
-          <span>SaaS</span>
-          <span>Node / Express</span>
-          <span>MySQL</span>
-          <span>REST APIs</span>
-          <span>jQuery</span>
-          <span>Git</span>
-          <span>Github</span>
+          <article class="skill-group"><h3>Frontend</h3><p>HTML5 · CSS3 · JavaScript · React · Bootstrap · jQuery</p></article>
+          <article class="skill-group"><h3>Backend &amp; APIs</h3><p>PHP · Laravel · Livewire · Node.js · Express · REST APIs</p></article>
+          <article class="skill-group"><h3>Databases</h3><p>MySQL · SQL · Database queries</p></article>
+          <article class="skill-group"><h3>Development &amp; Delivery</h3><p>Git · GitHub · Docker · CI/CD</p></article>
+          <article class="skill-group"><h3>AI-assisted Development</h3><p>ChatGPT · OpenAI Codex · Claude</p></article>
+          <article class="skill-group"><h3>Professional Strengths</h3><p>Fast learning · Adaptability · Written communication · Problem-solving · Collaboration · Willingness to learn</p></article>
         </div>
       </div>
     </section>
@@ -106,6 +97,10 @@
         <h2>Projects</h2>
 
         <div class="projects-grid">
+          <div class="project-card featured-project" data-project="laterncomix">
+            <img src="image/projects/laterncomix-home.png" alt="Later N’ Comix publishing platform homepage" />
+            <div class="project-overlay"><div><p>Featured project · Full-stack development</p><h3>Later N’ Comix</h3><p>Digital publishing &amp; creative marketplace</p></div></div>
+          </div>
           <div class="project-card" data-project="journey">
             <img src="image/projects/journey_trails.png" />
             <div class="project-overlay">
@@ -155,15 +150,15 @@
 
     <!-- MODAL -->
     <!-- MODAL -->
-    <div id="projectModal" class="modal">
+    <div id="projectModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
       <div class="modal-content">
-        <span class="close">&times;</span>
+        <button class="close" aria-label="Close project details">&times;</button>
         <h2 id="modalTitle"></h2>
         <p id="modalDesc"></p>
         <div id="modalTech" class="tech"></div>
         <div class="modal-links">
-          <a id="modalLive" target="_blank">Visit Website</a>
-          <a id="modalCode" target="_blank">Source Code</a>
+          <a id="modalLive" target="_blank" rel="noopener noreferrer">Visit Website</a>
+          <a id="modalCode" target="_blank" rel="noopener noreferrer">Source Code</a>
         </div>
 
         <!-- Bootstrap Carousel -->
@@ -204,9 +199,9 @@
           action="https://formspree.io/f/mpzggjeg"
           method="POST"
         >
-          <input name="name" placeholder="Name" required />
-          <input name="email" type="email" placeholder="Email" required />
-          <textarea name="message" placeholder="Message"></textarea>
+          <input aria-label="Name" name="name" placeholder="Name" required />
+          <input aria-label="Email" name="email" type="email" placeholder="Email" required />
+          <textarea aria-label="Message" name="message" placeholder="Message"></textarea>
           <button type="submit">Send Message</button>
         </form>
       </div>
