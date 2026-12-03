@@ -14,16 +14,12 @@
     <!-- Bootstrap Bundle JS (for carousel only) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-    <link rel="stylesheet" href="css/style.css" />
-    <script
-      src="https://kit.fontawesome.com/057d5b898d.js"
-      crossorigin="anonymous"
-    ></script>
-  </head>
+    <link rel="stylesheet" href="css/style.css?v=20261203-2" />
+</head>
   <body>
     <!-- Cursor -->
-    <div class="cursor"></div>
-    <div class="cursor-dot"></div>
+
+
 
     <!-- Particle Background -->
     <canvas id="particles"></canvas>
@@ -32,7 +28,7 @@
     <!-- NAV -->
     <header class="nav">
       <div class="nav-inner">
-        <div class="logo">NG<span>•</span></div>
+        <a class="logo" href="#home" aria-label="Norhajar Gabuya home">NG<span>.</span></a>
 
         <nav id="navMenu">
           <a href="#home">Home</a>
@@ -49,20 +45,21 @@
     <!-- HERO -->
     <section id="home" class="hero">
       <div class="hero-content reveal">
+        <p class="eyebrow">NORHAJAR GABUYA · FULL-STACK DEVELOPER</p>
         <h1>
-          Full-Stack<br />
-          <span>Web Developer</span>
+          Thoughtful code.<br />
+          <span>Useful experiences.</span>
         </h1>
-        <p>Hi, I’m Norhajar Gabuya — PHP &amp; Laravel Developer.</p>
+        <p>I build web applications that bring ideas to life.</p>
         <p>Two years of professional experience building and maintaining web applications. Fast to learn, ready to adapt, and committed to clear communication.</p>
-        <a href="#projects" class="btn btn-primary">Explore my work</a>
+        <div class="hero-actions"><a href="#projects" class="btn btn-primary">Explore my work</a><a href="file/Norhajar_Gabuya_Resume_2026.pdf" class="btn btn-secondary" download>Download résumé</a></div><div class="hero-details"><span>PHP &amp; Laravel</span><span>React &amp; JavaScript</span><span>Based in the Philippines</span></div>
       </div>
     </section>
 
     <!-- ABOUT -->
     <section id="about" class="section">
       <div class="container reveal">
-        <h2>About Me</h2>
+        <p class="eyebrow">THE PERSON BEHIND THE CODE</p><h2>Curious by nature.<br/>Adaptable by practice.</h2>
         <p>I’m Norhajar, a Full-Stack Web Developer with two years of professional PHP and Laravel development experience. I build and maintain web applications using React, JavaScript, PHP, Laravel, and MySQL, working across interfaces, backend logic, databases, and API integrations.</p>
         <p>I learn quickly, adapt to changing requirements, and welcome unfamiliar technologies and responsibilities. I’m willing to learn beyond my current expertise and work through new challenges with research, practice, and collaboration.</p>
         <p>I value clear written communication, useful documentation, and transparent progress updates. I use ChatGPT, OpenAI Codex, and Claude to support development, research, and debugging, alongside reviewing and verifying the resulting work.</p>
@@ -79,14 +76,15 @@
     <!-- SKILLS -->
     <section id="skills" class="section muted">
       <div class="container reveal">
-        <h2>Skills</h2>
+        <p class="eyebrow">MY TOOLKIT</p><h2>Skills that connect the pieces.</h2><p class="section-intro">From building interfaces to keeping teams connected, these are the tools and strengths I bring to the work.</p>
         <div class="skills-grid">
           <article class="skill-group"><h3>Frontend</h3><p>HTML5 · CSS3 · JavaScript · React · Bootstrap · jQuery</p></article>
-          <article class="skill-group"><h3>Backend &amp; APIs</h3><p>PHP · Laravel · Livewire · Node.js · Express · REST APIs</p></article>
-          <article class="skill-group"><h3>Databases</h3><p>MySQL · SQL · Database queries</p></article>
+          <article class="skill-group"><h3>Backend &amp; APIs</h3><p>PHP · Laravel · Livewire · Node.js · Express · REST APIs · MySQL</p></article>
+
           <article class="skill-group"><h3>Development &amp; Delivery</h3><p>Git · GitHub · Docker · CI/CD</p></article>
+          <article class="skill-group"><h3>Web &amp; Business Platforms</h3><p>WordPress · GoHighLevel</p></article>
           <article class="skill-group"><h3>AI-assisted Development</h3><p>ChatGPT · OpenAI Codex · Claude</p></article>
-          <article class="skill-group"><h3>Professional Strengths</h3><p>Fast learning · Adaptability · Written communication · Problem-solving · Collaboration · Willingness to learn</p></article>
+          <article class="skill-group"><h3>Communication &amp; Collaboration</h3><p>Zoom · Notion · Written communication · Team collaboration · Adaptability</p></article>
         </div>
       </div>
     </section>
@@ -94,57 +92,15 @@
     <!-- PROJECTS GRID -->
     <section id="projects" class="section">
       <div class="container reveal">
-        <h2>Projects</h2>
+        <p class="eyebrow">SELECTED WORK</p><h2>Ideas turned into working products.</h2><p class="section-intro">A selection of publishing platforms, business applications, and websites. Select a project to explore the details.</p>
 
-        <div class="projects-grid">
-          <div class="project-card featured-project" data-project="laterncomix">
-            <img src="image/projects/laterncomix-home.png" alt="Later N’ Comix publishing platform homepage" />
-            <div class="project-overlay"><div><p>Featured project · Full-stack development</p><h3>Later N’ Comix</h3><p>Digital publishing &amp; creative marketplace</p></div></div>
-          </div>
-          <div class="project-card" data-project="journey">
-            <img src="image/projects/journey_trails.png" />
-            <div class="project-overlay">
-              <h3>Journey Trails</h3>
-            </div>
-          </div>
-
-          <div class="project-card" data-project="am9">
-            <img
-              src="image/projects/Am9CommercialElectricityBillingSystem.png"
-            />
-            <div class="project-overlay">
-              <h3>AM9 Billing System</h3>
-            </div>
-          </div>
-
-          <div class="project-card" data-project="hotel">
-            <img src="image/projects/hotel_del_luna.png" />
-            <div class="project-overlay">
-              <h3>Hotel De Luna</h3>
-            </div>
-          </div>
-
-          <div class="project-card" data-project="hr">
-            <img src="image/projects/hr_connect.png" />
-            <div class="project-overlay">
-              <h3>HR Connect</h3>
-            </div>
-          </div>
-
-          <div class="project-card" data-project="devorbit">
-            <img src="image/projects/devorbitstudio.jpg" />
-            <div class="project-overlay">
-              <h3>Dev Orbit Studio</h3>
-            </div>
-          </div>
-
-          <div class="project-card" data-project="rentalmanagerhub">
-            <img src="image/projects/RentalManagerHub.png" />
-            <div class="project-overlay">
-              <h3>RentalManagerHub</h3>
-            </div>
-          </div>
-        </div>
+        <div class="projects-grid"><article class="project-card featured-project" data-project="laterncomix"><div class="project-image"><img src="image/projects/laterncomix-home.png" alt="Later N’ Comix website preview" /></div><div class="project-copy"><p class="project-label">FEATURED · FULL-STACK PLATFORM</p><h3>Later N’ Comix</h3><p>A home for independent stories, artwork, and creative commissions.</p><div class="project-bottom"><span>Publishing · Marketplace · Community</span><span class="project-cta">View project</span></div></div></article>
+<article class="project-card " data-project="rentalmanagerhub"><div class="project-image"><img src="image/projects/RentalManagerHub.png" alt="RentalManagerHub website preview" /></div><div class="project-copy"><p class="project-label">BUSINESS APPLICATION</p><h3>RentalManagerHub</h3><p>Property, tenants, billing, and reporting in one place.</p><div class="project-bottom"><span>Laravel · MySQL · SaaS</span><span class="project-cta">View project</span></div></div></article>
+<article class="project-card " data-project="devorbit"><div class="project-image"><img src="image/projects/devorbitstudio.jpg" alt="Dev Orbit Studio website preview" /></div><div class="project-copy"><p class="project-label">BUSINESS WEBSITE</p><h3>Dev Orbit Studio</h3><p>A digital studio website with a connected application backend.</p><div class="project-bottom"><span>React · Laravel · MySQL</span><span class="project-cta">View project</span></div></div></article>
+<article class="project-card " data-project="hr"><div class="project-image"><img src="image/projects/hr_connect.png" alt="HR Connect website preview" /></div><div class="project-copy"><p class="project-label">BUSINESS APPLICATION</p><h3>HR Connect</h3><p>Employee and HR management with practical day-to-day workflows.</p><div class="project-bottom"><span>PHP · Laravel · Bootstrap</span><span class="project-cta">View project</span></div></div></article>
+<article class="project-card " data-project="journey"><div class="project-image"><img src="image/projects/journey_trails.png" alt="Journey Trails website preview" /></div><div class="project-copy"><p class="project-label">FRONTEND WEBSITE</p><h3>Journey Trails</h3><p>A responsive travel website built for exploring new destinations.</p><div class="project-bottom"><span>HTML · CSS · Bootstrap</span><span class="project-cta">View project</span></div></div></article>
+<article class="project-card " data-project="am9"><div class="project-image"><img src="image/projects/Am9CommercialElectricityBillingSystem.png" alt="AM9 Billing System website preview" /></div><div class="project-copy"><p class="project-label">BILLING APPLICATION</p><h3>AM9 Billing System</h3><p>Electricity charge calculations with a straightforward interface.</p><div class="project-bottom"><span>Node.js · Express · MySQL</span><span class="project-cta">View project</span></div></div></article>
+<article class="project-card " data-project="hotel"><div class="project-image"><img src="image/projects/hotel_del_luna.png" alt="Hotel De Luna website preview" /></div><div class="project-copy"><p class="project-label">FRONTEND WEBSITE</p><h3>Hotel De Luna</h3><p>A hotel website with a welcoming, responsive browsing experience.</p><div class="project-bottom"><span>HTML · CSS · JavaScript</span><span class="project-cta">View project</span></div></div></article></div>
       </div>
     </section>
 
@@ -193,22 +149,22 @@
     <!-- CONTACT -->
     <section id="contact" class="section muted">
       <div class="container reveal">
-        <h2>Contact</h2>
+        <p class="eyebrow">LET’S CONNECT</p><h2>Have something in mind?</h2><p class="section-intro">Tell me about your project, opportunity, or idea. I’d love to hear from you.</p>
         <form
           class="contact-form"
           action="https://formspree.io/f/mpzggjeg"
           method="POST"
         >
-          <input aria-label="Name" name="name" placeholder="Name" required />
-          <input aria-label="Email" name="email" type="email" placeholder="Email" required />
-          <textarea aria-label="Message" name="message" placeholder="Message"></textarea>
+          <label for="contactName">Your name</label><input id="contactName" autocomplete="name" aria-label="Name" name="name" placeholder="Name" required />
+          <label for="contactEmail">Email address</label><input id="contactEmail" autocomplete="email" aria-label="Email" name="email" type="email" placeholder="Email" required />
+          <label for="contactMessage">Your message</label><textarea id="contactMessage" rows="5" aria-label="Message" name="message" placeholder="Message"></textarea>
           <button type="submit">Send Message</button>
         </form>
       </div>
     </section>
 
-    <footer class="footer">© Norhajar Gabuya</footer>
+    <footer class="footer"><span>© 2026 Norhajar Gabuya</span><span>Built with curiosity. Improved with care.</span></footer>
 
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=20261203-2"></script>
   </body>
 </html>
