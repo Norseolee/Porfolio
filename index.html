@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Norhajar Gabuya | Full-Stack PHP &amp; Laravel Developer</title>
-    <meta name="description" content="Norhajar Gabuya, full-stack developer with two years of professional PHP and Laravel experience. Explore web applications, skills, and résumé." />
+    <title>Norhajar Gabuya | Full-Stack Developer</title>
+    <meta name="description" content="Norhajar Gabuya, full-stack developer with two years of PHP and Laravel experience, creative skills, and a disciplined, adaptable approach to business support." />
     <!-- Bootstrap CSS (for carousel only) -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
@@ -14,15 +14,17 @@
     <!-- Bootstrap Bundle JS (for carousel only) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-    <link rel="stylesheet" href="css/style.css?v=20261203-2" />
+    <link rel="stylesheet" href="css/style.css?v=20261204-3" />
 </head>
   <body>
+    <div class="cursor" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>
     <!-- Cursor -->
 
 
 
     <!-- Particle Background -->
-    <canvas id="particles"></canvas>
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <button id="galaxyToggle" type="button" aria-pressed="false">Pause galaxy</button>
     <div class="bg-blur"></div>
 
     <!-- NAV -->
@@ -44,25 +46,25 @@
 
     <!-- HERO -->
     <section id="home" class="hero">
-      <div class="hero-content reveal">
-        <p class="eyebrow">NORHAJAR GABUYA · FULL-STACK DEVELOPER</p>
+      <div class="hero-content reveal"><div class="hero-intro">
+        <p class="eyebrow">NORHAJAR GABUYA</p>
         <h1>
-          Thoughtful code.<br />
-          <span>Useful experiences.</span>
+          Full-Stack<br />
+          <span>Developer.</span>
         </h1>
-        <p>I build web applications that bring ideas to life.</p>
-        <p>Two years of professional experience building and maintaining web applications. Fast to learn, ready to adapt, and committed to clear communication.</p>
-        <div class="hero-actions"><a href="#projects" class="btn btn-primary">Explore my work</a><a href="file/Norhajar_Gabuya_Resume_2026.pdf" class="btn btn-secondary" download>Download résumé</a></div><div class="hero-details"><span>PHP &amp; Laravel</span><span>React &amp; JavaScript</span><span>Based in the Philippines</span></div>
-      </div>
+        <p>Thoughtful websites. Practical solutions.</p>
+        <p>Two years of PHP &amp; Laravel experience. Curious, adaptable, and always learning.</p>
+        <div class="hero-actions"><a href="#projects" class="btn btn-primary">Explore my work</a><a href="file/Norhajar_Gabuya_Resume_2026.pdf" class="btn btn-secondary" download>Download résumé</a></div><div class="hero-details"><span>PHP &amp; Laravel</span><span>Full-stack development</span><span>Based in the Philippines</span></div>
+      </div><figure class="profile-photo"><img src="image/norhajar-gabuya.jpg" alt="Professional portrait of Norhajar Gabuya" width="1935" height="1908" /><figcaption>Disciplined. Adaptable. Always learning.</figcaption></figure></div>
     </section>
 
     <!-- ABOUT -->
     <section id="about" class="section">
       <div class="container reveal">
-        <p class="eyebrow">THE PERSON BEHIND THE CODE</p><h2>Curious by nature.<br/>Adaptable by practice.</h2>
+        <p class="eyebrow">ABOUT ME</p><h2>A technical background.<br/>A people-focused approach.</h2>
         <p>I’m Norhajar, a Full-Stack Web Developer with two years of professional PHP and Laravel development experience. I build and maintain web applications using React, JavaScript, PHP, Laravel, and MySQL, working across interfaces, backend logic, databases, and API integrations.</p>
-        <p>I learn quickly, adapt to changing requirements, and welcome unfamiliar technologies and responsibilities. I’m willing to learn beyond my current expertise and work through new challenges with research, practice, and collaboration.</p>
-        <p>I value clear written communication, useful documentation, and transparent progress updates. I use ChatGPT, OpenAI Codex, and Claude to support development, research, and debugging, alongside reviewing and verifying the resulting work.</p>
+        <p>Alongside development, I bring clear written communication, careful documentation, and coordination experience from business and logistics roles. I’m disciplined, responsive to feedback, and comfortable learning the administrative workflows that keep a team organized.</p>
+        <p>I learn quickly, adapt to changing priorities, and value clear written communication, useful documentation, and transparent progress updates. I use ChatGPT, OpenAI Codex, and Claude to support development, research, and debugging, alongside reviewing and verifying the resulting work.</p>
         <a
           href="file/Norhajar_Gabuya_Resume_2026.pdf"
           class="btn btn-primary"
@@ -82,9 +84,10 @@
           <article class="skill-group"><h3>Backend &amp; APIs</h3><p>PHP · Laravel · Livewire · Node.js · Express · REST APIs · MySQL</p></article>
 
           <article class="skill-group"><h3>Development &amp; Delivery</h3><p>Git · GitHub · Docker · CI/CD</p></article>
-          <article class="skill-group"><h3>Web &amp; Business Platforms</h3><p>WordPress · GoHighLevel</p></article>
+          <article class="skill-group"><h3>Business &amp; Productivity</h3><p>WordPress · GoHighLevel · Excel</p></article>
           <article class="skill-group"><h3>AI-assisted Development</h3><p>ChatGPT · OpenAI Codex · Claude</p></article>
-          <article class="skill-group"><h3>Communication &amp; Collaboration</h3><p>Zoom · Notion · Written communication · Team collaboration · Adaptability</p></article>
+          <article class="skill-group"><h3>Communication &amp; Work Habits</h3><p>Zoom · Notion · Written communication · Discipline · Adaptability · Willingness to learn</p></article>
+          <article class="skill-group"><h3>Creative Tools</h3><p>Canva · CapCut · Photoshop (basic photo editing; graphic design work in 2021)</p></article>
         </div>
       </div>
     </section>
@@ -146,6 +149,7 @@
       </div>
     </div>
 
+    <section id="creative" class="section muted"><div class="container"><p class="eyebrow">A CREATIVE SIDE</p><h2>A little imagination,<br/>beyond the code.</h2><p class="section-intro">Product graphics and basic photo editing from my graphic design work in 2021. Practical Photoshop experience, alongside Canva and CapCut.</p><button type="button" class="creative-preview" id="creativeOpen" aria-haspopup="dialog"><span class="creative-collage"><img src="image/creative/design-01.png" alt="" /><img src="image/creative/design-02.jpg" alt="" /><img src="image/creative/design-08.jpg" alt="" /></span><span class="creative-preview-copy"><span class="project-label">PHOTOSHOP · 2021</span><strong>Product graphics &amp; photo edits</strong><span>Explore all 11 samples</span></span></button></div></section>
     <!-- CONTACT -->
     <section id="contact" class="section muted">
       <div class="container reveal">
@@ -163,8 +167,9 @@
       </div>
     </section>
 
+    <div id="creativeModal" class="modal creative-modal" role="dialog" aria-modal="true" aria-labelledby="creativeTitle" tabindex="-1"><div class="modal-content"><button class="close" id="creativeClose" aria-label="Close creative gallery">&times;</button><p class="eyebrow">PHOTOSHOP · 2021</p><h2 id="creativeTitle">Product graphics &amp; photo edits</h2><p>Selected work from 2021, showcasing basic Photoshop editing and promotional layouts. Select any image to view it at full size.</p><div class="bento-gallery"><a href="image/creative/design-01.png" target="_blank" rel="noopener noreferrer" aria-label="Open design sample 1 at full size"><img src="image/creative/design-01.png" alt="Dura motorcycle battery promotional graphic" loading="lazy" /></a><a href="image/creative/design-02.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open design sample 2 at full size"><img src="image/creative/design-02.jpg" alt="Kursunada jewelry product edit" loading="lazy" /></a><a href="image/creative/design-03.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open design sample 3 at full size"><img src="image/creative/design-03.jpg" alt="Kursunada rings product edit" loading="lazy" /></a><a href="image/creative/design-04.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open design sample 4 at full size"><img src="image/creative/design-04.jpg" alt="Kursunada forever rings photo edit" loading="lazy" /></a><a href="image/creative/design-05.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open design sample 5 at full size"><img src="image/creative/design-05.jpg" alt="Kursunada matching rings product edit" loading="lazy" /></a><a href="image/creative/design-06.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open design sample 6 at full size"><img src="image/creative/design-06.jpg" alt="Kursunada ring composition" loading="lazy" /></a><a href="image/creative/design-07.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open design sample 7 at full size"><img src="image/creative/design-07.jpg" alt="Kursunada jewelry photo edit" loading="lazy" /></a><a href="image/creative/design-08.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open design sample 8 at full size"><img src="image/creative/design-08.jpg" alt="Yamalube blue core promotional graphic" loading="lazy" /></a><a href="image/creative/design-09.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open design sample 9 at full size"><img src="image/creative/design-09.jpg" alt="Yamalube elite promotional graphic" loading="lazy" /></a><a href="image/creative/design-10.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open design sample 10 at full size"><img src="image/creative/design-10.jpg" alt="Quick tire promotional graphic" loading="lazy" /></a><a href="image/creative/design-11.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open design sample 11 at full size"><img src="image/creative/design-11.jpg" alt="SZL tire sealant promotional graphic" loading="lazy" /></a></div></div></div>
     <footer class="footer"><span>© 2026 Norhajar Gabuya</span><span>Built with curiosity. Improved with care.</span></footer>
 
-    <script src="js/main.js?v=20261203-2"></script>
+    <script src="js/main.js?v=20261204-3"></script>
   </body>
 </html>
