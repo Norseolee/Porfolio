@@ -1,13 +1,3 @@
-/* Cursor */
-const cursor = document.querySelector(".cursor");
-const dot = document.querySelector(".cursor-dot");
-document.addEventListener("mousemove", (e) => {
-  cursor.style.left = e.clientX + "px";
-  cursor.style.top = e.clientY + "px";
-  dot.style.left = e.clientX + "px";
-  dot.style.top = e.clientY + "px";
-});
-
 /* Reveal */
 const reveal = () => {
   document.querySelectorAll(".reveal").forEach((el) => {
@@ -18,6 +8,7 @@ const reveal = () => {
 };
 addEventListener("scroll", reveal);
 reveal();
+addEventListener("resize", reveal);
 
 /* Mobile nav */
 const menuBtn = document.getElementById("menuBtn");
@@ -134,7 +125,13 @@ const data = {
 /* Modal logic */
 const modal = document.getElementById("projectModal");
 const carouselInner = document.getElementById("carouselInner");
-let carouselInstance; // store carousel instance
+let carouselInstance;
+let activeProject;
+const closeProject = () => {
+  modal.classList.remove("show");
+  document.body.style.overflow = "";
+  activeProject?.focus({ preventScroll: true });
+};
 
 document.querySelectorAll(".project-card").forEach((card) => {
   card.tabIndex = 0;
@@ -142,6 +139,7 @@ document.querySelectorAll(".project-card").forEach((card) => {
   card.setAttribute("aria-label", `View ${data[card.dataset.project].title} project`);
   card.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.click(); } };
   card.onclick = () => {
+    activeProject = card;
     const p = data[card.dataset.project];
     document.getElementById("modalTitle").textContent = p.title;
     document.getElementById("modalDesc").textContent = p.desc;
@@ -179,47 +177,27 @@ document.querySelectorAll(".project-card").forEach((card) => {
 
     // Show modal
     modal.classList.add("show");
-    modal.focus();
+    document.body.style.overflow = "hidden";
+    document.querySelector(".close").focus();
   };
 });
 
 document.querySelector(".close").onclick = () => {
-  modal.classList.remove("show");
+  closeProject();
 };
 
 window.onclick = (e) => {
-  if (e.target === modal) modal.classList.remove("show");
+  if (e.target === modal) closeProject();
 };
 
-/* Particles */
-const canvas = document.getElementById("particles");
-const ctx = canvas.getContext("2d");
-function resize() {
-  canvas.width = innerWidth;
-  canvas.height = innerHeight;
-}
-resize();
-addEventListener("resize", resize);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("show")) closeProject(); });
 
-const pts = Array.from({ length: 80 }, () => ({
-  x: Math.random() * canvas.width,
-  y: Math.random() * canvas.height,
-  vx: (Math.random() - 0.5) * 0.4,
-  vy: (Math.random() - 0.5) * 0.4,
-}));
+nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => { nav.classList.remove("show"); menuBtn.setAttribute("aria-expanded", "false"); }));
 
-function animate() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "rgba(108,242,255,.5)";
-  pts.forEach((p) => {
-    p.x += p.vx;
-    p.y += p.vy;
-    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-    ctx.fillRect(p.x, p.y, 2, 2);
-  });
-  requestAnimationFrame(animate);
-}
-animate();
-
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") modal.classList.remove("show"); });
+modal.addEventListener("keydown", (e) => {
+  if (e.key !== "Tab") return;
+  const focusable = [...modal.querySelectorAll("button, a[href]")].filter(el => el.getClientRects().length);
+  const first = focusable[0], last = focusable[focusable.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
