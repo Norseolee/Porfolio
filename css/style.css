@@ -118,3 +118,174 @@ nav.show{display:flex}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
 *,*::before,*::after{transition:none!important;animation:none!important}
 }
+/* Dual-role introduction */
+.hero-content{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(240px,1fr);gap:64px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,5.2vw,4.4rem)}
+.hero-intro>p:not(.eyebrow){max-width:660px;font-size:1.05rem}
+.hero-intro>p:first-of-type + h1 + p{color:var(--text);font-weight:600}
+.profile-photo{margin:0;padding:12px;border:1px solid var(--line);border-radius:24px;background:var(--surface);transform:rotate(2deg)}
+.profile-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:15px}
+.profile-photo figcaption{font-size:.8rem;color:var(--muted);text-align:center;padding:14px 4px 4px}
+.role-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.role-card{padding:32px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.role-card h3{font-size:1.5rem;margin-bottom:20px}.role-card ul{padding-left:20px;color:var(--muted);margin-bottom:0}.role-card li{margin-bottom:10px}
+@media(max-width:900px){.hero-content{gap:32px;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr)}.hero h1{font-size:3rem}}
+@media(max-width:640px){.hero-content{grid-template-columns:minmax(0,1fr);gap:40px}.hero h1{font-size:clamp(2.7rem,10vw,3.8rem)}.profile-photo{width:min(290px,100%);justify-self:center;transform:none}.role-grid{grid-template-columns:minmax(0,1fr)}.role-card{padding:24px}}
+/* Starlit atmosphere and floating navigation */
+:root{--accent:#a7ecd9;--magic:#c4b4ff}
+body{background:radial-gradient(ellipse at 90% 8%,#27314370,transparent 40%),radial-gradient(ellipse at 5% 40%,#24393140,transparent 40%),#0b1016}
+#particles{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.8}
+.hero,.section,.footer{position:relative;z-index:1}.section.muted{background:rgba(14,21,29,.75)}
+.nav{position:fixed;top:16px;left:0;width:100%;border:0;background:transparent;backdrop-filter:none;pointer-events:none;transition:top .35s}
+.nav-inner{pointer-events:auto;height:72px;padding:0 26px;border:1px solid #9bdac430;border-radius:999px;background:rgba(15,24,33,.83);backdrop-filter:blur(22px);box-shadow:0 12px 45px #0003;transition:width .45s cubic-bezier(.2,.8,.2,1),height .35s,box-shadow .35s}
+.nav.scrolled{top:12px}.nav.scrolled .nav-inner{width:min(850px,calc(100% - 40px));height:62px;box-shadow:0 10px 40px #0006,0 0 22px #a7ecd908}
+nav{position:relative;gap:4px;isolation:isolate}nav a{padding:8px 15px;border-radius:999px;transition:color .2s;white-space:nowrap}nav a.active{color:var(--text)}
+.nav-bubble{position:absolute;z-index:-1;left:0;top:0;background:linear-gradient(130deg,#a7ecd924,#c4b4ff1c);border:1px solid #a7ecd928;border-radius:999px;transition:transform .45s cubic-bezier(.2,.85,.2,1.2),width .35s,height .35s;pointer-events:none}
+.hero{padding-top:150px;padding-bottom:85px;min-height:740px;background:radial-gradient(ellipse at 80% 25%,#294c4445,transparent 55%)}
+.hero h1{font-size:clamp(3.5rem,6vw,5rem);line-height:1.05}.hero h1 span{background:linear-gradient(110deg,var(--accent),#c4b4ff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero-intro>p:not(.eyebrow){max-width:540px}.hero-details{margin-top:32px}.hero-intro .eyebrow{margin-bottom:18px}
+.profile-photo{box-shadow:0 0 65px #a7ecd90a;border-color:#b9acec40}.profile-photo::after{content:'✧';position:absolute;right:-18px;top:28px;color:#c4b4ff;font-size:42px;text-shadow:0 0 20px #c4b4ff80}
+.skill-group{background:linear-gradient(135deg,#14212b,#151c29);border-color:#a0b2d024}.skill-group:hover{border-color:#a7ecd966}
+.cursor,.cursor-dot{position:fixed;left:0;top:0;pointer-events:none;border-radius:50%;z-index:100;opacity:0;transform:translate(-50%,-50%)}
+.cursor{width:32px;height:32px;border:1px solid #b9ffe6;box-shadow:0 0 20px #a7ecd930;transition:width .2s,height .2s,background .2s}.cursor-dot{width:5px;height:5px;background:#d4fff1;box-shadow:0 0 10px #a7ecd9}.cursor.hovering{width:48px;height:48px;background:#a7ecd915}.cursor.visible,.cursor-dot.visible{opacity:1}
+.creative-preview{width:100%;display:grid;grid-template-columns:1.6fr 1fr;padding:0;border:1px solid #b8a8e040;border-radius:24px;overflow:hidden;text-align:left;background:linear-gradient(135deg,#15212c,#211e33);color:var(--text);transition:transform .3s,border-color .3s}.creative-preview:hover{transform:translateY(-4px);border-color:#c4b4ff99}.creative-collage{display:grid;grid-template-columns:1fr .85fr 1fr;gap:10px;padding:22px;background:#111923}.creative-collage img{width:100%;height:250px;object-fit:cover;border-radius:12px}.creative-collage img:nth-child(2){transform:translateY(12px)}.creative-preview-copy{padding:36px;display:flex;flex-direction:column;justify-content:center;gap:14px}.creative-preview-copy strong{font-size:1.8rem;letter-spacing:-.03em;line-height:1.2}.creative-preview-copy>span:last-child{color:var(--accent);font-size:.9rem}
+.creative-modal .modal-content{max-width:1100px}.bento-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin-top:32px}.bento-gallery a{display:block;border-radius:14px;overflow:hidden;background:#eef0ee;transition:transform .25s}.bento-gallery a:hover{transform:translateY(-4px)}.bento-gallery a:first-child,.bento-gallery a:nth-child(8){grid-column:span 2}.bento-gallery img{display:block;width:100%;height:auto}.creative-modal{background:#060b14ed}.section{scroll-margin-top:100px}
+@media(pointer:fine) and (prefers-reduced-motion:no-preference){body.cursor-ready,body.cursor-ready a,body.cursor-ready button,body.cursor-ready .project-card{cursor:none}}
+@media(max-width:900px){nav a{padding:8px 10px}.nav-inner{padding:0 20px}.creative-preview{grid-template-columns:1fr}.creative-preview-copy{padding:28px}.hero{min-height:700px}}
+@media(max-width:640px){.nav{top:12px}.nav-inner,.nav.scrolled .nav-inner{width:calc(100% - 28px);height:62px;padding:0 20px}.nav-inner{position:relative}nav,nav.show{position:absolute;top:72px;left:0;right:0;border:1px solid #a7ecd930;border-radius:22px;background:#101b26f5;padding:14px;gap:5px;box-shadow:0 12px 30px #0005}nav{display:none}nav.show{display:flex}nav a{padding:10px 16px}.nav-bubble{display:none}nav a.active{background:#a7ecd91a}.hero{padding-top:130px;padding-bottom:65px}.hero h1{font-size:3.5rem}.creative-collage{padding:14px;gap:8px}.creative-collage img{height:160px}.creative-preview-copy strong{font-size:1.5rem}.bento-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bento-gallery a:first-child,.bento-gallery a:nth-child(8){grid-column:span 2}.cursor,.cursor-dot{display:none}}
+@media(prefers-reduced-motion:reduce){.cursor,.cursor-dot{display:none}.nav-inner,.nav-bubble,.nav{transition:none}.profile-photo{transform:none}}
+.profile-photo{position:relative}
+
+/* Keep the starfield visible between content panels throughout the page. */
+#particles{opacity:1}
+.section.muted{background:rgba(14,21,29,.35)}
+
+/* Explicit galaxy request: animate by default, with an on-page pause control. */
+#particles{display:block!important;z-index:0;opacity:1}
+#galaxyToggle{position:fixed;bottom:18px;right:18px;z-index:12;border:1px solid #a7ecd94d;border-radius:999px;background:#101b26ed;color:#c5e9e0;padding:8px 14px;font-size:.8rem;backdrop-filter:blur(10px)}
+/* The navigation shell floats independently of its active-link indicator. */
+.nav-inner{will-change:transform;transform-origin:50% 50%}
+
+.nav-inner{transition:width .45s cubic-bezier(.2,.8,.2,1),height .35s,box-shadow .35s}
+
+/* Glassy soap-bubble shell with a stable width and stationary contents. */
+.nav,.nav.scrolled{top:16px}
+.nav-inner,.nav.scrolled .nav-inner{width:min(1120px,calc(100% - 64px));height:72px;background:rgba(19,32,43,.32);backdrop-filter:blur(14px);border:1px solid #d0ffef55;box-shadow:inset 0 1px 1px #efffff25,inset 0 -1px 2px #c4b4ff25,0 8px 32px #0002;transform:none;will-change:auto;transition:background .3s}
+.nav-bubble-trail{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.soap-bubble{position:absolute;display:block;border-radius:50%;border:1px solid #cbfff29c;background:radial-gradient(circle at 28% 24%,#fff9 0%,#fff2 8%,transparent 25%),radial-gradient(circle at 78% 82%,#c4b4ff38,transparent 60%);box-shadow:inset 1px 1px 3px #d5fff63d,inset -1px -1px 3px #b6a0ff3d,0 0 7px #b3ffe21a;backdrop-filter:blur(1px);pointer-events:none}
+@media(max-width:640px){.nav,.nav.scrolled{top:12px}.nav-inner,.nav.scrolled .nav-inner{width:calc(100% - 28px);height:62px}}
+
+/* A separate, fluid outline allows the navigation contents to stay stationary. */
+.nav-inner,.nav.scrolled .nav-inner{position:relative;isolation:isolate;border-color:transparent;box-shadow:none;background:rgba(19,32,43,.2);overflow:visible}
+.nav-film{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1}
+.nav-film path{fill:rgba(174,220,225,.025);stroke:rgba(204,255,240,.65);stroke-width:1.25;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px #b2a0ff55)}
+
+.nav-film path{stroke:rgba(204,255,240,.42);stroke-width:1;filter:drop-shadow(0 0 2px #b2a0ff30)}
+
+/* Reference soap-film animation: the SVG supplies the entire moving shell. */
+    /* ---------- Bubble border (SVG) ---------- */
+    .nav-film {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .nav-film path,
+    .nav-film circle {
+      vector-effect: non-scaling-stroke;
+    }
+
+    /* the glass itself, drawn inside the same moving outline (nothing rigid) */
+    .nav-film .film-glass {
+      fill: rgba(16, 27, 37, 0.86);
+      stroke: none;
+    }
+
+    /* faint translucent skin of the bubble */
+    .nav-film .film-skin {
+      fill: url(#bubbleSkin);
+      stroke: none;
+    }
+
+    /* iridescent soap-film rim */
+    .nav-film .film-rim {
+      fill: none;
+      stroke: url(#bubbleRim);
+      stroke-width: 1.6;
+      stroke-opacity: 0.85;
+      stroke-linejoin: round;
+      filter:
+        drop-shadow(0 0 2px rgba(255, 255, 255, 0.25))
+        drop-shadow(0 0 7px rgba(178, 160, 255, 0.28));
+    }
+
+    /* glossy highlights */
+    .nav-film .film-glint {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.8);
+      stroke-width: 2.6;
+      stroke-linecap: round;
+    }
+
+    .nav-film .film-glint-soft {
+      stroke: rgba(255, 255, 255, 0.3);
+      stroke-width: 2;
+    }
+
+    .nav-film .film-dot {
+      fill: rgba(255, 255, 255, 0.85);
+      stroke: none;
+    }
+
+    /* little bubbles blown off the border */
+    .nav-film .bubble-ball {
+      fill: url(#bubbleBall);
+      stroke: rgba(190, 255, 235, 0.6);
+      stroke-width: 1;
+    }
+
+    .nav-film .bubble-hl {
+      fill: rgba(255, 255, 255, 0.85);
+      stroke: none;
+    }
+
+
+.nav-inner,.nav.scrolled .nav-inner{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:transparent;box-shadow:none}
+
+/* Reference video: a fixed outer pill and a moving active-link bubble inside. */
+.nav-film .stationary-glass{fill:rgba(16,27,37,.65);stroke:url(#stationaryRim);stroke-width:1;filter:drop-shadow(0 0 3px #c4b4ff33)}
+.nav-film .stationary-glint{fill:none;stroke:#ffffff80;stroke-width:2;stroke-linecap:round;filter:none}
+.nav-bubble{background:linear-gradient(140deg,#d9fff324,#bca9f51a);border:1px solid #d0fff33d;box-shadow:inset 0 1px 5px #fff1,0 2px 8px #0002;transition:transform .65s cubic-bezier(.22,1,.36,1),width .5s cubic-bezier(.22,1,.36,1),height .5s}
+@media(prefers-reduced-motion:reduce){.nav-bubble{transition:transform .65s cubic-bezier(.22,1,.36,1),width .5s,height .5s}}
+@media(prefers-reduced-motion:reduce){.nav-bubble{transition:transform .65s cubic-bezier(.22,1,.36,1),width .5s,height .5s!important}}
+
+/* Explicitly requested custom cursor, including when system animations are reduced. */
+.cursor,.cursor-dot{display:block;z-index:9999}
+body.cursor-ready,body.cursor-ready *{cursor:none!important}
+@media(pointer:coarse){.cursor,.cursor-dot{display:none}}
+/* Liquid portrait surface. */
+section,section *{-webkit-user-select:none;user-select:none}
+section input,section textarea{-webkit-user-select:text;user-select:text}
+.profile-photo{transform:none;transition:border-radius .5s ease,box-shadow .5s ease;will-change:transform,border-radius;transform-style:preserve-3d}
+.profile-photo img{transition:border-radius .5s ease;will-change:border-radius}
+.profile-photo.liquid-hover{box-shadow:0 0 45px #a7ecd926,0 0 75px #c4b4ff12;border-color:#c7f8eb80}
+
+/* The whole portrait surface recedes from the cursor, like separate liquids. */
+.portrait-liquid-wrap{position:relative;min-width:0;align-self:center}
+.portrait-liquid-wrap .profile-photo{width:100%;transform:none;border:0;border-radius:0;box-shadow:none;transition:none;will-change:clip-path;padding:12px;background:#121b24}
+.portrait-liquid-wrap .profile-photo::after{display:none}
+.portrait-liquid-wrap .profile-photo img{transition:none;border-radius:15px;will-change:auto}
+.portrait-liquid-rim{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.portrait-liquid-rim path{fill:none;stroke:#c3eade99;stroke-width:1.2;filter:drop-shadow(0 0 4px #b9acec55)}
+@media(max-width:640px){.portrait-liquid-wrap{width:min(290px,100%);justify-self:center}}
+
+/* The pointer remains a separate oil droplet within the photo surface. */
+.cursor.liquid-oil{width:52px;height:52px;border:1px solid #d5d1ffb3;background:radial-gradient(circle at 28% 25%,#fff3 0%,#c4b4ff12 20%,#10172144 70%);box-shadow:inset 0 0 7px #c4b4ff33,0 0 8px #a7ecd944}
+
+/* Restore the portrait to a static card. */
+.profile-photo{transform:none;transition:none;will-change:auto;border-radius:24px;clip-path:none;mask-image:none;-webkit-mask-image:none}
+.profile-photo img{transition:none;will-change:auto;border-radius:15px}

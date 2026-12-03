@@ -201,3 +201,135 @@ modal.addEventListener("keydown", (e) => {
   if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
+
+/* Creative work: all samples in a keyboard-accessible bento gallery. */
+const creativeModal = document.getElementById("creativeModal");
+const creativeOpen = document.getElementById("creativeOpen");
+const creativeClose = document.getElementById("creativeClose");
+const closeCreative = () => {
+  creativeModal.classList.remove("show");
+  document.body.style.overflow = "";
+  creativeOpen.focus({ preventScroll: true });
+};
+creativeOpen.addEventListener("click", () => {
+  creativeModal.classList.add("show");
+  document.body.style.overflow = "hidden";
+  creativeClose.focus();
+});
+creativeClose.addEventListener("click", closeCreative);
+creativeModal.addEventListener("click", e => { if (e.target === creativeModal) closeCreative(); });
+creativeModal.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeCreative();
+  if (e.key !== "Tab") return;
+  const items = [...creativeModal.querySelectorAll("button, a[href]")];
+  const first = items[0], last = items.at(-1);
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+
+/* Floating navigation and the sliding active-section bubble. */
+const header = document.querySelector("header.nav");
+const navLinks = [...nav.querySelectorAll("a")];
+const bubble = document.createElement("span");
+bubble.className = "nav-bubble";
+bubble.setAttribute("aria-hidden", "true");
+nav.prepend(bubble);
+const updateNavigation = () => {
+  header.classList.toggle("scrolled", scrollY > 45);
+  let active = navLinks[0];
+  navLinks.forEach(link => {
+    const section = document.querySelector(link.getAttribute("href"));
+    if (section && section.getBoundingClientRect().top <= innerHeight * .36) active = link;
+  });
+  navLinks.forEach(link => {
+    link.classList.toggle("active", link === active);
+    if (link === active) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+  bubble.style.width = `${active.offsetWidth}px`;
+  bubble.style.height = `${active.offsetHeight}px`;
+  bubble.style.transform = `translate(${active.offsetLeft}px, ${active.offsetTop}px)`;
+};
+addEventListener("scroll", updateNavigation, { passive: true });
+addEventListener("resize", updateNavigation);
+header.addEventListener("transitionend", updateNavigation);
+updateNavigation();
+
+/* Lightweight stars and a glowing pointer, paused for reduced motion. */
+const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+const finePointer = matchMedia("(pointer: fine)");
+const ring = document.querySelector(".cursor"), pointerDot = document.querySelector(".cursor-dot");
+addEventListener("pointermove", e => {
+  if (e.pointerType === "touch") return;
+  document.body.classList.add("cursor-ready");
+  [ring, pointerDot].forEach(el => { el.style.left = `${e.clientX}px`; el.style.top = `${e.clientY}px`; el.classList.add("visible"); });
+  ring.classList.toggle("hovering", !!e.target.closest("a,button,input,textarea,[role=button]"));
+});
+document.documentElement.addEventListener("pointerleave", () => {
+  document.body.classList.remove("cursor-ready");
+  [ring, pointerDot].forEach(el => el.classList.remove("visible"));
+});
+motionPreference.addEventListener("change", () => document.body.classList.remove("cursor-ready"));
+const starsCanvas = document.getElementById("particles"), starContext = starsCanvas.getContext("2d");
+let stars = [], starFrame = null;
+let galaxyPaused = false;
+const sizeStars = () => {
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  starsCanvas.width = innerWidth * ratio; starsCanvas.height = innerHeight * ratio;
+  starsCanvas.style.width = `${innerWidth}px`; starsCanvas.style.height = `${innerHeight}px`;
+  starContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+  stars = Array.from({ length: Math.min(240, Math.round(innerWidth / 6)) }, () => ({ x: Math.random()*innerWidth, y: Math.random()*innerHeight, size: Math.random()*1.4+.35, speed: Math.random()*.025+.012, phase: Math.random()*Math.PI*2 }));
+};
+const drawStars = time => {
+  starFrame = null;
+  if (galaxyPaused || document.hidden) return;
+  starContext.clearRect(0, 0, innerWidth, innerHeight);
+  stars.forEach((s,i) => {
+    const alpha = .25 + (Math.sin(time*.0012+s.phase)+1)*.32;
+    const color = i%4 === 0 ? "196,180,255" : i%3 === 0 ? "167,236,217" : "230,242,255";
+    const x = (s.x + time*s.speed*.4)%innerWidth;
+    const y = (s.y + time*s.speed)%innerHeight;
+    starContext.fillStyle = `rgba(${color},${alpha})`;
+    starContext.shadowBlur = i%5 === 0 ? 12 : 4;
+    starContext.shadowColor = `rgba(${color},.8)`;
+    starContext.beginPath(); starContext.arc(x,y,s.size,0,Math.PI*2); starContext.fill();
+    if (i%7 === 0) {
+      starContext.strokeStyle = `rgba(${color},${alpha*.85})`;
+      starContext.lineWidth = .8;
+      const ray = s.size*3.5;
+      starContext.beginPath();starContext.moveTo(x-ray,y);starContext.lineTo(x+ray,y);starContext.moveTo(x,y-ray);starContext.lineTo(x,y+ray);starContext.stroke();
+    }
+    starContext.shadowBlur = 0;
+  });
+  starFrame = requestAnimationFrame(drawStars);
+};
+const resumeStars = () => { if (starFrame !== null) cancelAnimationFrame(starFrame); starFrame = null; if (!galaxyPaused && !document.hidden) starFrame = requestAnimationFrame(drawStars); };
+sizeStars(); resumeStars();
+addEventListener("resize", sizeStars);
+document.addEventListener("visibilitychange", resumeStars);
+const galaxyToggle = document.getElementById("galaxyToggle");
+galaxyToggle.addEventListener("click", () => {
+  galaxyPaused = !galaxyPaused;
+  galaxyToggle.textContent = galaxyPaused ? "Play galaxy" : "Pause galaxy";
+  galaxyToggle.setAttribute("aria-pressed", String(galaxyPaused));
+  resumeStars();
+});
+
+// A stationary glass shell; only the active link bubble moves inside it.
+const stationaryShell = document.querySelector(".nav-inner");
+const shellSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+shellSvg.classList.add("nav-film");
+shellSvg.setAttribute("aria-hidden", "true");
+shellSvg.innerHTML = `<defs><linearGradient id="stationaryRim"><stop stop-color="#a7ecd9"/><stop offset=".5" stop-color="#c4b4ff"/><stop offset="1" stop-color="#e3bce9"/></linearGradient></defs><rect class="stationary-glass"/><path class="stationary-glint"/>`;
+stationaryShell.prepend(shellSvg);
+const sizeShell = () => {
+  const w=stationaryShell.clientWidth, h=stationaryShell.clientHeight;
+  shellSvg.setAttribute("viewBox",`0 0 ${w} ${h}`);
+  const rect=shellSvg.querySelector("rect");
+  rect.setAttribute("x","0");rect.setAttribute("y","0");rect.setAttribute("width",w);rect.setAttribute("height",h);rect.setAttribute("rx",h/2);
+  shellSvg.querySelector("path").setAttribute("d",`M 8 ${h/2} A ${h/2-8} ${h/2-8} 0 0 1 ${h/2} 8`);
+};
+new ResizeObserver(sizeShell).observe(stationaryShell);
+sizeShell();
+// Disable the browser context menu throughout the portfolio.
+document.addEventListener("contextmenu", event => event.preventDefault());
